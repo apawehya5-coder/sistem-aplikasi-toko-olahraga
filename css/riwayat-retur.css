@@ -1,0 +1,119 @@
+.retur-history-section {
+    margin-top: 48px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color, #ddd);
+}
+
+.retur-history-heading {
+    margin-bottom: 22px;
+}
+
+.retur-history-heading h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.retur-history-heading p {
+    color: #777;
+    font-size: 14px;
+}
+
+.retur-history-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    background: #fff;
+}
+
+.retur-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.retur-history-header strong,
+.retur-history-header small {
+    display: block;
+}
+
+.retur-history-header small {
+    color: #777;
+    margin-top: 5px;
+}
+
+.retur-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.retur-menunggu {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.retur-disetujui {
+    background: #d4edda;
+    color: #155724;
+}
+
+.retur-ditolak {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.retur-history-body {
+    padding-top: 15px;
+}
+
+.retur-history-body h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.retur-history-body p {
+    font-size: 14px;
+    margin: 7px 0;
+    color: #555;
+}
+
+.retur-history-body a {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.retur-admin-note {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f7f7f7;
+    border-radius: 6px;
+}
+
+.retur-admin-note strong {
+    font-size: 13px;
+}
+
+.retur-empty {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .retur-history-card {
+        padding: 14px;
+    }
+
+    .retur-history-header {
+        align-items: flex-start;
+    }
+}

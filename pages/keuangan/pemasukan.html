@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemasukan - OLAHRAGA</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/keuangan.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="finance-layout">
+        <aside class="finance-sidebar">
+            <div class="finance-logo">OLAHRAGA</div>
+            <div class="finance-role">PIHAK KEUANGAN</div>
+            <nav class="finance-nav" aria-label="Navigasi keuangan">
+                <a href="transaksi.html">Transaksi</a>
+                <a href="laba-rugi.html">Rekap Keuangan</a>
+                <a class="active" href="pemasukan.html" aria-current="page">Pemasukan</a>
+                <a href="pengeluaran.html">Pengeluaran</a>
+                <a href="pengembalian-dana.html">Pengembalian dana</a>
+            </nav>
+            <a class="finance-logout" href="../../index.html">Keluar</a>
+        </aside>
+
+        <main class="finance-main">
+            <header class="finance-topbar">
+                <h1>Pemasukan</h1>
+                <div class="finance-user">
+                    <span id="namaPengguna">Memuat...</span>
+                    <span>• Pihak Keuangan</span>
+                </div>
+            </header>
+
+            <section class="finance-content">
+                <div class="finance-summary-grid">
+                    <article class="finance-summary-card"><span>Total pendapatan lain (kas)</span><strong
+                            id="totalPemasukan">Rp0</strong>
+                    </article>
+                    <article class="finance-summary-card"><span>Jumlah catatan</span><strong
+                            id="jumlahCatatan">0</strong>
+                </div>
+
+                <div class="finance-entry-grid">
+                    <section>
+                        <h2 class="finance-section-title">INPUT PEMASUKAN</h2>
+                        <form class="finance-form" id="formPemasukan">
+                            <div class="finance-field">
+                                <label for="tanggalPemasukan">Tanggal</label>
+                                <input id="tanggalPemasukan" name="tanggal" type="date" required>
+                            </div>
+
+                            <div class="finance-field">
+                                <label for="kategoriPemasukan">Kategori Pemasukan</label>
+                                <select id="kategoriPemasukan" name="kategori_pemasukan" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="pendapatan lain">Pendapatan lain</option>
+                                </select>
+                            </div>
+
+                            <div class="finance-field">
+                                <label for="keteranganPemasukan">Keterangan</label>
+                                <input id="keteranganPemasukan" name="keterangan" type="text" placeholder="Keterangan"
+                                    required>
+                            </div>
+
+                            <div class="finance-field">
+                                <label for="jumlahPemasukan">Jumlah</label>
+                                <div class="finance-amount">
+                                    <span>Rp</span>
+                                    <input id="jumlahPemasukan" name="jumlah" type="number" min="1" placeholder="0"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="finance-form-actions">
+                                <button class="finance-submit" type="submit">
+                                    SIMPAN PEMASUKAN
+                                </button>
+
+                                <button class="finance-cancel" type="button" id="batalEdit" hidden>
+                                    BATAL EDIT
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section>
+                        <h2 class="finance-section-title">RIWAYAT PEMASUKAN</h2>
+                        <div class="finance-table-wrap">
+                            <table class="finance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Kategori</th>
+                                        <th>Keterangan</th>
+                                        <th>Jumlah</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelPemasukan">
+                                    <tr>
+                                        <td colspan="5">Memuat data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <footer class="finance-footer">FR-21 | Pihak Keuangan</footer>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="Keuangan"></script>
+    <script src="../../js/keuangan-user.js"></script>
+    <script src="../../js/pemasukan.js"></script>
+
+</body>
+
+</html>

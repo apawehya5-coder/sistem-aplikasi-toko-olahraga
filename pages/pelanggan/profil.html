@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profil & Alamat - Toko Olahraga</title>
+
+    <!-- FR-03: Menampilkan dan memperbarui profil pengguna. -->
+    <!-- FR-10: Mendukung pemilihan alamat pengiriman. -->
+    <!-- EKSTENSI (tidak di SRS): CRUD alamat dari halaman profil
+         dan fitur ganti password. -->
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/profil.css">
+    <link rel="stylesheet" href="../../css/account-sidebar.css">
+    <script src="notifikasi.js" defer></script>
+    <script src="../../js/navbar-pelanggan.js" defer></script>
+    <script src="../../js/profil.js" defer></script>
+    <script src="../../js/auth-guard.js" data-role="pelanggan"></script>
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+
+    <div class="announcement-bar" role="note" aria-label="FREE SHIPPING FOR ORDERS OVER Rp500.000">
+        <div class="sportstore-marquee__viewport" aria-hidden="true">
+            <div class="sportstore-marquee__track">
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container"><header class="navbar">
+        <a href="beranda.html" class="logo">OLAHRAGA</a>
+        <nav class="nav-links" aria-label="Navigasi utama"><a href="beranda.html">HOME</a><a href="katalog.html">SHOP</a><a href="katalog.html?gender=men">MEN</a><a href="katalog.html?gender=women">WOMEN</a><a href="katalog.html?category=Fitness">SPORTS</a><a href="katalog.html?promo=true">SALE / PROMO</a></nav>
+        <div class="nav-actions">
+            <input class="search-input" type="search" placeholder="Search products..." aria-label="Cari produk">
+            <a href="favorit.html" class="nav-wishlist">WISHLIST</a>
+            <a href="keranjang.html" class="nav-icon" aria-label="Keranjang">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 8H6"></path><circle cx="10" cy="20" r="1.25"></circle><circle cx="18" cy="20" r="1.25"></circle></svg>
+            </a>
+            <button type="button" class="nav-notification-button" id="notificationButton" aria-label="Notifikasi" aria-expanded="false" aria-controls="notificationDropdown">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"></path><path d="M10 21h4"></path></svg>
+                <span class="notification-dot" aria-hidden="true"></span>
+            </button>
+            <div class="notification-dropdown" id="notificationDropdown" role="region" aria-label="Daftar notifikasi" hidden>
+                <div class="notification-header"><strong>Notifikasi</strong><span>2 belum dibaca</span></div>
+                <div class="notification-list">
+                    <a href="riwayat-pesanan.html" class="notification-item">
+                        <span class="notification-item-icon" aria-hidden="true">📦</span>
+                        <span class="notification-item-copy"><strong>Pesanan menunggu pembayaran</strong><small>INV-2026-0142 · Hari ini</small></span>
+                        <span class="notification-unread" aria-label="Belum dibaca"></span>
+                    </a>
+                    <a href="katalog.html?promo=true" class="notification-item">
+                        <span class="notification-item-icon" aria-hidden="true">🏷️</span>
+                        <span class="notification-item-copy"><strong>Promo Akhir Tahun sudah dimulai</strong><small>Nikmati penawaran pilihan · Hari ini</small></span>
+                        <span class="notification-unread" aria-label="Belum dibaca"></span>
+                    </a>
+                </div>
+            </div>
+            <a href="profil.html" class="nav-profile-button" aria-label="Profil pelanggan">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+            </a>
+        </div>
+    </header></div>
+
+    <main class="account-page">
+
+        <div class="account-heading">
+            <div>
+                <p class="breadcrumb">Beranda / My Account</p>
+                <h1>MY ACCOUNT</h1>
+            </div>
+        </div>
+
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+                <h3>MY ACCOUNT</h3>
+
+                <nav class="account-menu">
+                    <a href="profil.html?tab=profil"
+                       class="account-menu-link active"
+                       aria-current="page"
+                       data-tab-link="profil">
+                        <span>●</span> Profil & Alamat
+                    </a>
+
+                    <a href="riwayat-pesanan.html"
+                       class="account-menu-link">
+                        <span>○</span> Pesanan Saya
+                    </a>
+
+                    <a href="favorit.html"
+                       class="account-menu-link">
+                        <span>○</span> Favorit
+                    </a>
+
+                    <a href="rating-produk.html"
+                       class="account-menu-link">
+                        <span>○</span> Rating Produk
+                    </a>
+
+                    <a href="../../index.html"
+                       class="account-menu-link signout-link"
+                       id="signOut">
+                       <span>○</span> Logout
+                    </a>
+                </nav>
+            </aside>
+
+            <div class="account-content">
+
+                <div class="profile-tabs">
+                  
+                <div class="profile-grid">
+
+                    <!-- BAGIAN PROFIL -->
+                    <section class="profile-section" id="profileSection">
+
+                        <h2>MY PROFILE</h2>
+                        <p class="section-description">
+                            Kelola informasi akun Anda.
+                        </p>
+
+                        <form id="profileForm">
+
+                            <div class="form-group">
+                                <label for="nama">Full Name</label>
+                                <input type="text" id="nama" value="Nadia Putri" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" value="nadia.putri" disabled>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" value="nadia.putri@example.test" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="no_hp">Phone</label>
+                                <input type="tel" id="no_hp" value="0812-3456-7890" required>
+                            </div>
+
+                            <div class="profile-actions">
+                                <button type="submit" class="btn-primary">
+                                    SAVE CHANGES
+                                </button>
+
+                                <button type="button"
+                                        class="btn-outline"
+                                        id="showPasswordForm">
+                                    GANTI PASSWORD
+                                </button>
+                            </div>
+
+                        </form>
+
+                        <!-- EKSTENSI: Ganti password -->
+                        <form id="passwordForm" class="password-form hidden">
+
+                            <h3>Ganti Password</h3>
+
+                            <div class="form-group">
+                                <label for="oldPassword">Password Lama</label>
+                                <input type="password" id="oldPassword" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="newPassword">Password Baru</label>
+                                <input type="password" id="newPassword"
+                                       minlength="6" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">
+                                    Konfirmasi Password
+                                </label>
+                                <input type="password" id="confirmPassword"
+                                       minlength="6" required>
+                            </div>
+
+                            <div class="profile-actions">
+                                <button type="submit" class="btn-primary">
+                                    SIMPAN PASSWORD
+                                </button>
+
+                                <button type="button"
+                                        class="btn-outline"
+                                        id="cancelPasswordForm">
+                                    BATAL
+                                </button>
+                            </div>
+                        </form>
+
+                    </section>
+
+                    <!-- BAGIAN ALAMAT -->
+                    <section class="address-section" id="addressSection">
+
+                        <div class="section-title-row">
+                            <div>
+                                <h2>ALAMAT PENGIRIMAN</h2>
+                                <p class="section-description">
+                                    Kelola alamat pengiriman Anda.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="addressList" class="address-list">
+                            <article class="address-card primary">
+                                <div class="address-card-top"><h3>Rumah <span class="primary-label">UTAMA</span></h3></div>
+                                <p><strong>Nadia Putri</strong> • 0812-3456-7890</p>
+                                <p>Jl. Melati No. 18, Bandung, Jawa Barat, 40123</p>
+                                <div class="address-actions"><button type="button">Ubah</button><button type="button" class="delete">Hapus</button></div>
+                            </article>
+                            <article class="address-card">
+                                <div class="address-card-top"><h3>Kantor</h3></div>
+                                <p><strong>Nadia Putri</strong> • 0812-3456-7890</p>
+                                <p>Jl. Asia Afrika No. 12, Bandung, Jawa Barat, 40111</p>
+                                <div class="address-actions"><button type="button">Ubah</button><button type="button" class="delete">Hapus</button><button type="button">Jadikan Utama</button></div>
+                            </article>
+                        </div>
+
+                        <button type="button"
+                                class="btn-add-address"
+                                id="addAddress">
+                            + TAMBAH ALAMAT
+                        </button>
+
+                    </section>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FORM ALAMAT -->
+    <div class="modal-overlay hidden" id="addressModal">
+        <div class="address-modal">
+
+            <div class="modal-heading">
+                <h2 id="addressModalTitle">Tambah Alamat</h2>
+
+                <button type="button"
+                        class="modal-close"
+                        id="closeAddressModal">
+                    ×
+                </button>
+            </div>
+
+            <form id="addressForm">
+
+                <input type="hidden" id="addressId">
+
+                <div class="form-group">
+                    <label for="labelAlamat">Label Alamat</label>
+                    <select id="labelAlamat" required>
+                        <option value="">Pilih label</option>
+                        <option value="Rumah">Rumah</option>
+                        <option value="Kantor">Kantor</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="namaPenerima">Nama Penerima</label>
+                    <input type="text" id="namaPenerima" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="teleponPenerima">Nomor Telepon</label>
+                    <input type="tel" id="teleponPenerima" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamatLengkap">Alamat Lengkap</label>
+                    <textarea id="alamatLengkap" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="kota">Kota</label>
+                    <input type="text" id="kota" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="provinsi">Provinsi</label>
+                    <input type="text" id="provinsi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kodePos">Kode Pos</label>
+                    <input type="text" id="kodePos" required>
+                </div>
+
+                <label class="primary-checkbox">
+                    <input type="checkbox" id="alamatUtama">
+                    Jadikan alamat utama
+                </label>
+
+                <button type="button" class="btn-primary modal-submit">
+                    SIMPAN ALAMAT
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer class="container"><div class="footer"><p>&copy; 2026 OLAHRAGA. All Rights Reserved.</p></div></footer>
+
+
+</body>
+</html>

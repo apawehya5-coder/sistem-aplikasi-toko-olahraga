@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengembalian Dana - OLAHRAGA</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/keuangan.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="finance-layout">
+        <aside class="finance-sidebar">
+            <div class="finance-logo">OLAHRAGA</div>
+            <div class="finance-role">PIHAK KEUANGAN</div>
+            <nav class="finance-nav" aria-label="Navigasi keuangan">
+                <a href="transaksi.html">Transaksi</a>
+                <a href="laba-rugi.html">Rekap Keuangan</a>
+                <a href="pemasukan.html">Pemasukan</a>
+                <a href="pengeluaran.html">Pengeluaran</a>
+                <a class="active" href="pengembalian-dana.html" aria-current="page">Pengembalian dana</a>
+            </nav>
+            <a class="finance-logout" href="../../index.html">Keluar</a>
+        </aside>
+
+        <main class="finance-main">
+            <header class="finance-topbar">
+                <h1>Pengembalian Dana</h1>
+                <div class="finance-user">
+                    <span id="namaPengguna">Memuat...</span>
+                    <span>• Pihak Keuangan</span>
+                </div>
+            </header>
+
+            <section class="finance-content">
+                <p class="finance-transaction-note">
+                    Catat refund hanya untuk pembayaran lunas dan disetujui.
+                    Refund berstatus selesai baru dihitung sebagai kas keluar.
+                </p>
+
+                <div class="finance-summary-grid">
+                    <article class="finance-summary-card">
+                        <span>Total refund selesai</span>
+                        <strong id="totalRefundSelesai">Rp0</strong>
+                    </article>
+                    <article class="finance-summary-card">
+                        <span>Jumlah catatan</span>
+                        <strong id="jumlahCatatanRefund">0</strong>
+                    </article>
+                </div>
+
+                <div class="finance-entry-grid">
+                    <section>
+                        <h2 class="finance-section-title">CATAT REFUND</h2>
+                        <form class="finance-form" id="formPengembalianDana">
+                            <div class="finance-field">
+                                <label for="kodeTransaksiRefund">Kode transaksi</label>
+                                <input id="kodeTransaksiRefund" name="kode_transaksi" type="text"
+                                    maxlength="30" required>
+                            </div>
+                            <div class="finance-field">
+                                <label for="tanggalRefund">Tanggal pengembalian</label>
+                                <input id="tanggalRefund" name="tanggal" type="date" required>
+                            </div>
+                            <div class="finance-field">
+                                <label for="jumlahRefund">Jumlah</label>
+                                <div class="finance-amount">
+                                    <span>Rp</span>
+                                    <input id="jumlahRefund" name="jumlah" type="number"
+                                        min="0.01" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="finance-field">
+                                <label for="keteranganRefund">Keterangan</label>
+                                <input id="keteranganRefund" name="keterangan" type="text"
+                                    maxlength="200" placeholder="Alasan atau referensi refund">
+                            </div>
+                            <button class="finance-submit" type="submit">SIMPAN REFUND</button>
+                        </form>
+                    </section>
+
+                    <section>
+                        <h2 class="finance-section-title">RIWAYAT PENGEMBALIAN DANA</h2>
+                        <div class="finance-table-wrap">
+                            <table class="finance-table finance-refund-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Kode transaksi</th>
+                                        <th>Jenis</th>
+                                        <th>Jumlah</th>
+                                        <th>Status</th>
+                                        <th>Keterangan</th>
+                                        <th>Petugas</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelPengembalianDana">
+                                    <tr><td colspan="8">Memuat data...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <footer class="finance-footer">FR-21 | Pihak Keuangan</footer>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="Keuangan"></script>
+    <script src="../../js/keuangan-user.js"></script>
+    <script src="../../js/pengembalian-dana.js"></script>
+
+</body>
+
+</html>

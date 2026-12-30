@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi - OLAHRAGA</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/keuangan.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="finance-layout">
+        <aside class="finance-sidebar">
+            <div class="finance-logo">OLAHRAGA</div>
+            <div class="finance-role">PIHAK KEUANGAN</div>
+            <nav class="finance-nav" aria-label="Navigasi keuangan">
+                <a href="transaksi.html" class="active" aria-current="page">Transaksi</a>
+                <a href="laba-rugi.html">Rekap Keuangan</a>
+                <a href="pemasukan.html">Pemasukan</a>
+                <a href="pengeluaran.html">Pengeluaran</a>
+                <a href="pengembalian-dana.html">Pengembalian dana</a>
+            </nav>
+            <a class="finance-logout" href="../../index.html">Keluar</a>
+        </aside>
+
+        <main class="finance-main">
+            <header class="finance-topbar">
+                <h1>Transaksi</h1>
+                <div class="finance-user">
+                    <span id="namaPengguna">Memuat...</span>
+                    <span>• Pihak Keuangan</span>
+                </div>
+            </header>
+
+            <section class="finance-content">
+                <p class="finance-transaction-note">
+                    Data pembayaran dan status operasional untuk pemantauan.
+                    Status ini belum menunjukkan hasil rekonsiliasi keuangan.
+                </p>
+
+                <form class="finance-transaction-filters" id="filterTransaksi">
+                    <div class="finance-field">
+                        <label for="filterDari">Dari tanggal</label>
+                        <input id="filterDari" name="dari" type="date">
+                    </div>
+                    <div class="finance-field">
+                        <label for="filterSampai">Sampai tanggal</label>
+                        <input id="filterSampai" name="sampai" type="date">
+                    </div>
+                    <div class="finance-field">
+                        <label for="filterJenis">Jenis transaksi</label>
+                        <select id="filterJenis" name="jenis">
+                            <option value="semua">Semua</option>
+                            <option value="online">Online</option>
+                            <option value="toko">Offline</option>
+                        </select>
+                    </div>
+                    <div class="finance-transaction-actions">
+                        <button class="finance-submit" type="submit">TAMPILKAN</button>
+                        <button class="finance-cancel" type="reset">RESET</button>
+                    </div>
+                </form>
+
+                <div class="finance-transaction-pagination">
+                    <span id="infoTransaksi" aria-live="polite">Memuat transaksi...</span>
+                    <div>
+                        <button id="transaksiSebelumnya" class="finance-cancel" type="button" disabled>
+                            SEBELUMNYA
+                        </button>
+                        <button id="transaksiBerikutnya" class="finance-cancel" type="button" disabled>
+                            BERIKUTNYA
+                        </button>
+                    </div>
+                </div>
+
+                <div class="finance-table-wrap">
+                    <table class="finance-table finance-transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Tanggal bayar</th>
+                                <th>Kode transaksi</th>
+                                <th>Jenis</th>
+                                <th>Pelanggan / Kasir</th>
+                                <th>Total tagihan</th>
+                                <th>Metode</th>
+                                <th>Nominal pembayaran</th>
+                                <th>Status pembayaran</th>
+                                <th>Verifikasi operasional</th>
+                                <th>Status transaksi</th>
+                                <th>Pemeriksaan keuangan</th>
+                                <th>Pemeriksa / tanggal</th>
+                                <th>Catatan pemeriksaan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelTransaksi">
+                            <tr><td colspan="15">Memuat data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="finance-footer">FR-21 | Pihak Keuangan</footer>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="Keuangan"></script>
+    <script src="../../js/keuangan-user.js"></script>
+    <script src="../../js/keuangan-transaksi.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori & Produk</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-kategori-produk.css">
+    <link rel="stylesheet" href="../../css/admin-layout.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">OLAHRAGA</div>
+            <div class="sidebar-role">ADMIN/PEMILIK</div>
+            <nav class="sidebar-menu">
+                <a href="dasbor.html" class="menu-link">Dashboard</a>
+                <a href="user.html" class="menu-link">Kelola User</a>
+                <a href="kategori-produk.html" class="menu-link active">Kategori & Produk</a>
+                <a href="laporan.html" class="menu-link">Laporan</a>
+            </nav>
+            <a href="#" id="logoutBtn" class="logout-btn">Keluar</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Kategori & Produk</h1>
+                <div class="user-info">
+                    <span id="adminName">Admin</span>
+                    <span>• Admin/Pemilik</span>
+                </div>
+            </header>
+
+            <section class="content-area">
+                <div class="category-panel">
+                    <h2>KATEGORI</h2>
+                    <div id="categoryList" class="category-list"></div>
+                    <button id="addCategoryBtn" class="category-add-btn" type="button">
+                        + KATEGORI
+                    </button>
+                </div>
+
+                <div class="product-panel">
+                    <div class="table-wrapper">
+                        <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama produk</th>
+                                    <th>Kategori</th>
+                                    <th>Harga</th>
+                                    <th>Promo</th>
+                                    <th>Stok</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <section class="product-form-section">
+                        <h2 id="formTitle">TAMBAH PRODUK BARU</h2>
+                        <form id="productForm">
+                            <input type="hidden" id="productId">
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="productName">Nama produk</label>
+                                    <input type="text" id="productName" placeholder="Nama" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productCategory">Kategori</label>
+                                    <select id="productCategory" required>
+                                        <option value="">Pilih kategori</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productGender">Target gender</label>
+                                    <select id="productGender" required>
+                                        <option value="unisex">Unisex (Men & Women)</option>
+                                        <option value="men">Men</option>
+                                        <option value="women">Women</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productSport">Jenis olahraga</label>
+                                    <select id="productSport">
+                                        <option value="">Tidak ditentukan</option>
+                                        <option value="soccer">Soccer</option>
+                                        <option value="fitness">Fitness</option>
+                                        <option value="badminton">Badminton</option>
+                                        <option value="running">Running</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productIsNew">Status produk</label>
+                                    <select id="productIsNew" required>
+                                        <option value="0">Produk biasa</option>
+                                        <option value="1">Produk baru (NEW)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productPrice">Harga</label>
+                                    <input type="number" id="productPrice" min="1" placeholder="Rp" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productPromo">Harga promo</label>
+                                    <input type="number" id="productPromo" min="0" placeholder="Rp (opsional)">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productVariants">Varian dan stok</label>
+                                    <textarea id="productVariants" rows="5"
+                                        placeholder="39|3&#10;40|5&#10;41|4&#10;42|2" required></textarea>
+                                    <small>Format: nama varian/warna|stok. Satu varian per baris.</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="productImage">Foto produk (maksimal 4 foto)</label>
+
+                                    <input type="file" id="productImage" name="gambar[]"
+                                        accept="image/jpeg,image/png,image/webp" multiple>
+
+                                    <small id="imageHint">
+                                        Foto umum menjadi fallback. Pilih varian/warna untuk foto khusus.
+                                    </small>
+
+                                    <div id="existingProductGallery" class="existing-product-gallery"></div>
+                                    <div id="newProductGallery" class="new-product-gallery"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group description-group">
+                                <label for="productDescription">Deskripsi</label>
+                                <textarea id="productDescription" rows="3" placeholder="Deskripsi singkat"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" id="cancelEditBtn" class="cancel-btn">BATAL</button>
+                                <button type="submit" class="save-product-btn">SIMPAN PRODUK</button>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="admin" defer></script>
+    <script src="../../js/admin-kategori-produk.js" defer></script>
+
+</body>
+
+</html>

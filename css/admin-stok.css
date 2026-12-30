@@ -1,0 +1,103 @@
+/* ==============================
+   STOK REALTIME ADMIN ONLINE
+============================== */
+
+.stok-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stok-search {
+    flex: 1;
+    max-width: 400px;
+}
+
+.stok-search input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    font-size: 13px;
+}
+
+.stok-search input:focus {
+    border-color: #f58220;
+}
+
+.stok-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #777;
+    font-size: 12px;
+}
+
+.indikator-realtime {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22a65a;
+}
+
+.stok-table {
+    min-width: 650px;
+}
+
+.stok-table th,
+.stok-table td {
+    padding: 15px;
+}
+
+.stok-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stok-tersedia {
+    background: #e5f7eb;
+    color: #16833c;
+}
+
+.stok-menipis {
+    background: #fff1d9;
+    color: #a7650b;
+}
+
+.stok-habis {
+    background: #ffe8e8;
+    color: #c33;
+}
+
+.stok-message {
+    margin-bottom: 15px;
+    color: #777;
+    font-size: 13px;
+}
+
+.stok-keterangan {
+    margin-top: 16px;
+    color: #888;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .stok-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .stok-search {
+        max-width: 100%;
+    }
+
+    .stok-info {
+        font-size: 11px;
+    }
+}

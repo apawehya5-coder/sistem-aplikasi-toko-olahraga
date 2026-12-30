@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Kasir - Toko Olahraga</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-layout.css">
+    <link rel="stylesheet" href="../../css/transaksi-kasir.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">OLAHRAGA</div>
+            <div class="sidebar-role">KASIR</div>
+            <nav class="sidebar-menu">
+                <a class="menu-link" href="dashboard.html">Dashboard</a>
+                <a class="menu-link active" href="transaksi.html">Transaksi Baru</a>
+                <a class="menu-link" href="stok-realtime.html">Stok Realtime</a>
+                <a class="menu-link" href="promo-aktif.html">Promo Aktif</a>
+            </nav>
+            <a href="../../index.html" class="logout-btn">Keluar</a>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Transaksi Kasir</h1>
+                <div class="user-info"><span>Raka Pratama</span><span> • Kasir</span></div>
+            </header>
+            <section class="cashier-content">
+                <div class="cashier-columns">
+                    <section class="cashier-panel">
+                        <h2>TAMBAH PRODUK</h2>
+                        <div class="cashier-form-row"><label for="cariProduk">Cari produk</label><input id="cariProduk"
+                                type="search" placeholder="Nama atau kode produk"></div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Produk</th>
+                                        <th>Harga</th>
+                                        <th>Stok</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="daftarProduk">
+                                    <tr>
+                                        <td colspan="5">Memuat produk...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <aside class="cashier-panel receipt-panel">
+                        <h2>RINGKASAN BELANJA</h2>
+
+                        <div id="daftarKeranjang">
+                            <p>Keranjang masih kosong.</p>
+                        </div>
+
+                        <div class="receipt-total">
+                            <span>Total</span>
+                            <strong id="totalBelanja">Rp0</strong>
+                        </div>
+
+                        <label for="paymentMethod">Metode pembayaran</label>
+                        <select id="paymentMethod">
+                            <option value="tunai">Tunai</option>
+                            <option value="qris">QRIS</option>
+                            <option value="transfer">Transfer</option>
+                        </select>
+
+                        <div id="bagianTunai">
+                            <label for="uangDiterima">Uang diterima</label>
+                            <input type="number" id="uangDiterima" min="0" placeholder="Masukkan nominal">
+                            <p>Kembalian: <strong id="kembalian">Rp0</strong></p>
+                        </div>
+
+                        <button class="cashier-button cashier-primary" type="button" id="btnBayar">
+                            Selesaikan Pembayaran
+                        </button>
+                    </aside>
+                </div>
+                <section class="cashier-panel">
+                    <div class="cashier-panel-heading">
+                        <h2>RIWAYAT TRANSAKSI</h2>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Transaksi</th>
+                                    <th>Tanggal</th>
+                                    <th>Kasir</th>
+                                    <th>Metode</th>
+                                    <th>Total</th>
+                                    <th>Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody id="daftarRiwayat">
+                                <tr>
+                                    <td colspan="6">Memuat riwayat transaksi...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="kasir" defer></script>
+    <script src="../../js/transaksi-kasir.js" defer></script>
+
+
+</body>
+
+</html>

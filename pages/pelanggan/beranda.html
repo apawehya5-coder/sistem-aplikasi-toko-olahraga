@@ -1,0 +1,205 @@
+<!-- Memenuhi FR-07 -->
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home - Olahraga</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/beranda.css">
+    <link rel="stylesheet" href="../../css/account-sidebar.css">
+
+    <script src="notifikasi.js" defer></script>
+    <script src="../../js/navbar-pelanggan.js" defer></script>
+    <script src="../../js/nav-auth.js" defer></script>
+    <script src="../../js/beranda.js" defer></script>
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body data-authenticated="false">
+
+    <div class="announcement-bar" role="note" aria-label="FREE SHIPPING FOR ORDERS OVER Rp500.000">
+        <div class="sportstore-marquee__viewport" aria-hidden="true">
+            <div class="sportstore-marquee__track">
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="navbar">
+            <a href="beranda.html" class="logo">OLAHRAGA</a>
+
+            <nav class="nav-links" aria-label="Navigasi utama">
+                <a href="beranda.html">HOME</a>
+                <a href="katalog.html">SHOP</a>
+                <a href="katalog.html?gender=men">MEN</a>
+                <a href="katalog.html?gender=women">WOMEN</a>
+                <a href="katalog.html?category=Fitness">SPORTS</a>
+                <a href="katalog.html?promo=true">SALE / PROMO</a>
+            </nav>
+
+            <div class="nav-actions">
+                <input class="search-input" id="searchProducts" type="search" placeholder="Search products..."
+                    aria-label="Cari produk">
+
+                <div class="auth-guest-actions auth-guest-only">
+                    <a href="../umum/register.html">DAFTAR</a>
+                    <a href="../umum/login.html" class="auth-login-link">LOG IN</a>
+                </div>
+
+                <a href="favorit.html" class="nav-wishlist auth-user-only">
+                    WISHLIST
+                </a>
+
+                <a href="keranjang.html" class="nav-icon auth-user-only" aria-label="Keranjang">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.5 11.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 8H6"></path>
+                        <circle cx="10" cy="20" r="1.25"></circle>
+                        <circle cx="18" cy="20" r="1.25"></circle>
+                    </svg>
+                </a>
+
+                <button type="button" class="nav-notification-button auth-user-only" id="notificationButton"
+                    aria-label="Notifikasi" aria-expanded="false" aria-controls="notificationDropdown">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
+                    <span class="notification-dot" aria-hidden="true"></span>
+                </button>
+
+                <div class="notification-dropdown auth-user-only" id="notificationDropdown" role="region"
+                    aria-label="Daftar notifikasi" hidden>
+                    <div class="notification-header">
+                        <strong>Notifikasi</strong>
+                        <span>2 belum dibaca</span>
+                    </div>
+
+                    <div class="notification-list">
+                        <a href="riwayat-pesanan.html" class="notification-item">
+                            <span class="notification-item-icon">📦</span>
+                            <span class="notification-item-copy">
+                                <strong>Pesanan menunggu pembayaran</strong>
+                                <small>INV-2026-0142 · Hari ini</small>
+                            </span>
+                            <span class="notification-unread"></span>
+                        </a>
+
+                        <a href="katalog.html?promo=true" class="notification-item">
+                            <span class="notification-item-icon">🏷️</span>
+                            <span class="notification-item-copy">
+                                <strong>Promo Akhir Tahun sudah dimulai</strong>
+                                <small>Nikmati penawaran pilihan · Hari ini</small>
+                            </span>
+                            <span class="notification-unread"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="profil.html" class="nav-profile-button auth-user-only" aria-label="Profil pelanggan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"></circle>
+                        <path d="M5 20a7 7 0 0 1 14 0"></path>
+                    </svg>
+                </a>
+            </div>
+        </header>
+    </div>
+
+    <main class="container home-main">
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>MOVE YOUR LIMITS.</h1>
+                <p>
+                    Discover sportswear and gear
+                    designed to support your performance
+                </p>
+                <a href="katalog.html" class="btn btn-orange">
+                    SHOP NOW →
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <span>SPORTS</span>
+            </div>
+        </section>
+
+        <section class="sport-section">
+            <h2 class="section-title">SHOP BY SPORT</h2>
+
+            <div class="sport-grid">
+                <a href="katalog.html?category=Soccer" class="sport-card soccer">SOCCER</a>
+
+                <a href="katalog.html?category=Fitness" class="sport-card fitness">FITNESS</a>
+
+                <a href="katalog.html?category=Badminton" class="sport-card badminton">BADMINTON</a>
+
+                <a href="katalog.html?category=Running" class="sport-card running">RUNNING</a>
+            </div>
+        </section>
+
+        <section class="new-products">
+            <div class="section-heading">
+                <h2 class="section-title">NEW PRODUCTS</h2>
+                <a href="katalog.html" class="view-all">View all →</a>
+            </div>
+
+            <!-- Produk diambil dari API backend -->
+            <div class="product-grid" id="produkTerbaru">
+                <p>Memuat produk...</p>
+            </div>
+        </section>
+
+        <section class="promo-section">
+            <div class="section-heading">
+                <h2>Promo Spesial</h2>
+                <p>Nikmati penawaran menarik dari kami.</p>
+            </div>
+
+            <div class="promo-container" id="promoContainer">
+                <p class="empty-promo">Memuat promo aktif...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="container">
+        <div class="footer">
+            <p>&copy; 2026 OLAHRAGA. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.querySelector('#searchProducts')?.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                const keyword = this.value.trim();
+
+                if (keyword) {
+                    window.location.href =
+                        'katalog.html?q=' + encodeURIComponent(keyword);
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

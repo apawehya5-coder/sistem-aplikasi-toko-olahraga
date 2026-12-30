@@ -1,0 +1,322 @@
+/* =========================================
+   LAYOUT UTAMA
+========================================= */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #fff;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 188px;
+    background: #111;
+    color: white;
+    padding: 30px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-logo {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0;
+    margin: 0 11px 14px;
+}
+
+.sidebar-role {
+    color: #ff6b2b;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 0 11px 24px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu-link {
+    color: #ddd;
+    text-decoration: none;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 10px;
+    transition: 0.2s;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: #f36b2b;
+    color: white;
+}
+
+.logout-btn {
+    margin-top: auto;
+    background: transparent;
+    border: 0;
+    color: white;
+    padding: 8px 14px;
+    text-align: left;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #333;
+}
+
+/* =========================================
+   MAIN CONTENT DAN TOPBAR
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    background: white;
+    min-height: 85px;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar h1 {
+    font-size: 20px;
+    color: #222;
+    margin: 0;
+}
+
+.user-info {
+    font-size: 9px;
+    color: #666;
+}
+
+.user-info span:first-child {
+    color: #222;
+    font-weight: 700;
+}
+
+/* =========================================
+   KONTEN HALAMAN
+========================================= */
+
+.page-content {
+    padding: 4px 28px 28px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(255px, .66fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.inventory-column {
+    min-width: 0;
+}
+
+.panel {
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.panel-heading {
+    margin-bottom: 8px;
+}
+
+.panel-heading h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+    margin: 0;
+}
+
+/* =========================================
+   FORM MUTASI
+========================================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 10px;
+    font-weight: 400;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 10px;
+    color: #333;
+    background: #f4f4f2;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #f36b2b;
+}
+
+.form-group textarea {
+    height: 32px;
+    min-height: 32px;
+    resize: none;
+}
+
+.btn-primary {
+    width: 100%;
+    margin-top: 6px;
+    background: #111;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background: #f36b2b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   TABEL
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+thead {
+    background: #111;
+}
+
+th {
+    padding: 7px 8px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+}
+
+td {
+    padding: 7px 8px;
+    border-bottom: 1px solid #e7e7e7;
+    font-size: 9px;
+    color: #222;
+}
+
+tbody tr:nth-child(even) {
+    background: #f4f4f2;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-state {
+    text-align: center;
+    color: #999;
+    padding: 25px 12px;
+}
+
+.history-panel {
+    margin-top: 28px;
+}
+
+.stock-note {
+    margin-top: 26px;
+    color: #f36b2b;
+    font-size: 9px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .sidebar-logo {
+        margin-bottom: 14px;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .logout-btn {
+        margin-top: 20px;
+    }
+
+    .topbar {
+        padding: 18px;
+        flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .page-content {
+        padding: 18px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}

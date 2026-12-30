@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan Masuk - Toko Olahraga</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-retur-aduan.css">
+
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>OLAHRAGA</h2>
+                <p>ADMIN ONLINE</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="pesanan.html" class="active">Pesanan Masuk</a>
+                <a href="verifikasi-pembayaran.html">Verifikasi Pembayaran</a>
+                <a href="retur-aduan.html">Retur & Aduan</a>
+                <a href="promo.html">Input Promo</a>
+                <a href="stok-realtime.html">Stok Realtime</a>
+            </nav>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Keluar
+            </button>
+        </aside>
+
+        <main class="main-content order-main-content">
+
+            <header class="topbar order-page-header">
+                <h1>Pesanan Masuk Online</h1>
+
+                <div class="admin-info">
+                    <span>Nama User - </span>
+                    <span id="adminName">Admin Online</span>
+                </div>
+            </header>
+
+            <section class="content-section order-list-section">
+
+                <div class="filter-pesanan">
+                    <button type="button" class="filter-status active" data-status="semua">Semua</button>
+
+                    <button type="button" class="filter-status" data-status="baru">Baru</button>
+
+                    <button type="button" class="filter-status" data-status="diproses">Diproses</button>
+
+                    <button type="button" class="filter-status" data-status="dikirim">Dikirim</button>
+
+                    <button type="button" class="filter-status" data-status="selesai">Selesai</button>
+                </div>
+
+                <p id="pesanPesanan">Memuat data pesanan...</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No. Pesanan</th>
+                                <th>Pelanggan</th>
+                                <th>Tanggal</th>
+                                <th>Total</th>
+                                <th>Pembayaran</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pesananTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section class="content-section">
+
+                <h2>UPDATE STATUS PESANAN</h2>
+
+                <form id="updateStatusForm">
+
+                    <div class="form-group">
+                        <label for="idTransaksi">No. Pesanan</label>
+                        <select id="idTransaksi" required>
+                            <option value="">Pilih pesanan</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="statusBaru">Status Baru</label>
+                        <select id="statusBaru" required>
+                            <option value="">Pilih status</option>
+                            <option value="diproses">Diproses</option>
+                            <option value="dikirim">Dikirim</option>
+                            <option value="selesai">Selesai</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="noResi">No. Resi</label>
+                        <input type="text" id="noResi" placeholder="Masukkan nomor resi (saat dikirim)" maxlength="100">
+                    </div>
+
+                    <button type="submit" id="simpanStatusBtn">
+                        SIMPAN STATUS
+                    </button>
+
+                    <p id="pesanUpdateStatus"></p>
+
+                </form>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../js/auth-guard.js" data-role="admin online" defer></script>
+    <script src="../../js/admin-pesanan.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin/Pemilik</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-dasbor.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+
+    <!-- Dashboard Admin/Pemilik -->
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">OLAHRAGA</div>
+
+            <div class="sidebar-role">ADMIN/PEMILIK</div>
+
+            <nav class="sidebar-menu">
+                <a href="dasbor.html" class="menu-link active">Dashboard</a>
+                <a href="user.html" class="menu-link">Kelola User</a>
+                <a href="kategori-produk.html" class="menu-link">Kategori & Produk</a>
+                <a href="laporan.html" class="menu-link">Laporan</a>
+            </nav>
+
+            <a href="#" id="logoutBtn" class="logout-btn">Keluar</a>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Dashboard</h1>
+
+                <div class="user-info">
+                    <span id="adminName">Admin</span>
+                    <span>• Admin/Pemilik</span>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <!-- Statistik -->
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <p>Penjualan tercatat hari ini</p>
+                        <h2 id="salesToday">Memuat...</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Pesanan baru</p>
+                        <h2 id="newOrders">Memuat...</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Retur menunggu</p>
+                        <h2 id="pendingReturns">Memuat...</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Kas masuk bulan ini</p>
+                        <h2 id="monthlyCashIn">Memuat...</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Kas keluar bulan ini</p>
+                        <h2 id="monthlyCashOut">Memuat...</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Arus kas bersih bulan ini</p>
+                        <h2 id="monthlyProfit">Memuat...</h2>
+                    </div>
+
+                </div>
+
+                <!-- Grafik Penjualan -->
+                <section class="chart-card">
+                    <h2>PENJUALAN TERCATAT 7 HARI TERAKHIR</h2>
+
+                    <div id="salesChart" class="chart-container"></div>
+                </section>
+
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Dashboard -->
+    <script src="../../js/auth-guard.js" data-role="admin" defer></script>
+    <script src="../../js/admin-dasbor.js" defer></script>
+
+</body>
+
+</html>

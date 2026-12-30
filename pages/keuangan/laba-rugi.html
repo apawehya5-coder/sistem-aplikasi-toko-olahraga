@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekap Keuangan - OLAHRAGA</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/keuangan.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="finance-layout">
+        <aside class="finance-sidebar">
+            <div class="finance-logo">OLAHRAGA</div>
+            <div class="finance-role">PIHAK KEUANGAN</div>
+            <nav class="finance-nav" aria-label="Navigasi keuangan">
+                <a href="transaksi.html">Transaksi</a>
+                <a class="active" href="laba-rugi.html" aria-current="page">Rekap Keuangan</a>
+                <a href="pemasukan.html">Pemasukan</a>
+                <a href="pengeluaran.html">Pengeluaran</a>
+                <a href="pengembalian-dana.html">Pengembalian dana</a>
+            </nav>
+            <a class="finance-logout" href="../../index.html">Keluar</a>
+        </aside>
+
+        <main class="finance-main">
+            <header class="finance-topbar">
+                <h1>Rekap Keuangan</h1>
+                <div class="finance-user">
+                    <span id="namaPengguna">Memuat...</span>
+                    <span>• Pihak Keuangan</span>
+                </div>
+            </header>
+
+            <section class="finance-content">
+                <div class="finance-toolbar" aria-label="Filter, publikasi, dan ekspor laporan">
+                    <div class="finance-period-tabs" aria-label="Periode laporan">
+                        <button class="finance-period-button" type="button" aria-pressed="false">Harian</button>
+                        <button class="finance-period-button active" type="button" aria-pressed="true">Mingguan</button>
+                        <button class="finance-period-button" type="button" aria-pressed="false">Bulanan</button>
+                    </div>
+                    <span class="finance-period-label">Memuat periode...</span>
+                    <button class="finance-export" id="publishFinanceReportBtn" type="button" disabled>
+                        TERBITKAN LAPORAN
+                    </button>
+                    <button class="finance-export" type="button">EXPORT PDF</button>
+                    <button class="finance-export" type="button">EXPORT EXCEL</button>
+                </div>
+
+                <p class="finance-transaction-note">
+                    Omzet dan penerimaan penjualan hanya mencakup pembayaran lunas yang
+                    disetujui serta rekonsiliasi terbarunya sesuai. Arus kas bersih bukan
+                    saldo kas atau laba; laba belum dapat dihitung tanpa harga pokok barang.
+                </p>
+
+                <div class="finance-report-grid">
+                    <div class="finance-report-main">
+                        <div class="finance-table-wrap">
+                            <table class="finance-table finance-report-table">
+                                <thead>
+                                    <tr>
+                                        <th>Keterangan</th>
+                                        <th>Jumlah</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                        <div class="finance-kpi-grid">
+                            <article class="finance-kpi"><span>Omzet terverifikasi</span><strong>Rp0</strong>
+                            </article>
+                            <article class="finance-kpi"><span>Kas masuk</span><strong>Rp0</strong>
+                            </article>
+                            <article class="finance-kpi"><span>Arus kas bersih periode</span><strong>Rp0</strong>
+                            </article>
+                        </div>
+                    </div>
+
+                    <section class="finance-chart-card" aria-label="Perbandingan arus kas">
+                        <h2>ARUS KAS</h2>
+                        <div class="finance-chart">
+                            <div class="finance-chart-item">
+                                <span class="finance-chart-value">6,1 jt</span>
+                                <div class="finance-chart-bar income"></div>
+                                <span>Pemasukan</span>
+                            </div>
+                            <div class="finance-chart-item">
+                                <span class="finance-chart-value">0,95 jt</span>
+                                <div class="finance-chart-bar expense"></div>
+                                <span>Kas keluar</span>
+                            </div>
+                            <div class="finance-chart-item">
+                                <span class="finance-chart-value">5,2 jt</span>
+                                <div class="finance-chart-bar net"></div>
+                                <span>Arus bersih</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <footer class="finance-footer">FR-21 | Pihak Keuangan</footer>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="../../js/auth-guard.js" data-role="Keuangan"></script>
+    <script src="../../js/keuangan-user.js"></script>
+    <script src="../../js/laba-rugi.js?v=published-reports-20261229"></script>
+
+</body>
+
+</html>

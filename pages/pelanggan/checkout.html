@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SportStore</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/checkout.css">
+    <script src="notifikasi.js" defer></script>
+    <script src="../../js/navbar-pelanggan.js" defer></script>
+    <script src="../../js/checkout.js" defer></script>
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+
+    <!-- FR: Mengelola alamat pengiriman, ringkasan pesanan, dan pembayaran pelanggan -->
+
+    <div class="announcement-bar" role="note" aria-label="FREE SHIPPING FOR ORDERS OVER Rp500.000">
+        <div class="sportstore-marquee__viewport" aria-hidden="true">
+            <div class="sportstore-marquee__track">
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <header class="navbar">
+            <a href="beranda.html" class="logo">OLAHRAGA</a>
+            <nav class="nav-links" aria-label="Navigasi utama"><a href="beranda.html">HOME</a><a
+                    href="katalog.html">SHOP</a><a href="katalog.html?gender=men">MEN</a><a
+                    href="katalog.html?gender=women">WOMEN</a><a href="katalog.html?category=Fitness">SPORTS</a><a
+                    href="katalog.html?promo=true">SALE / PROMO</a></nav>
+            <div class="nav-actions">
+                <input class="search-input" type="search" placeholder="Search products..." aria-label="Cari produk">
+                <a href="favorit.html" class="nav-wishlist">WISHLIST</a>
+                <a href="keranjang.html" class="nav-icon" aria-label="Keranjang">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.5 11.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.5L22 8H6"></path>
+                        <circle cx="10" cy="20" r="1.25"></circle>
+                        <circle cx="18" cy="20" r="1.25"></circle>
+                    </svg>
+                </a>
+                <button type="button" class="nav-notification-button" id="notificationButton" aria-label="Notifikasi"
+                    aria-expanded="false" aria-controls="notificationDropdown">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"></path>
+                        <path d="M10 21h4"></path>
+                    </svg>
+                    <span class="notification-dot" aria-hidden="true"></span>
+                </button>
+                <div class="notification-dropdown" id="notificationDropdown" role="region"
+                    aria-label="Daftar notifikasi" hidden>
+                    <div class="notification-header"><strong>Notifikasi</strong><span>2 belum dibaca</span></div>
+                    <div class="notification-list">
+                        <a href="riwayat-pesanan.html" class="notification-item">
+                            <span class="notification-item-icon" aria-hidden="true">📦</span>
+                            <span class="notification-item-copy"><strong>Pesanan menunggu
+                                    pembayaran</strong><small>INV-2026-0142 · Hari ini</small></span>
+                            <span class="notification-unread" aria-label="Belum dibaca"></span>
+                        </a>
+                        <a href="katalog.html?promo=true" class="notification-item">
+                            <span class="notification-item-icon" aria-hidden="true">🏷️</span>
+                            <span class="notification-item-copy"><strong>Promo Akhir Tahun sudah
+                                    dimulai</strong><small>Nikmati penawaran pilihan · Hari ini</small></span>
+                            <span class="notification-unread" aria-label="Belum dibaca"></span>
+                        </a>
+                    </div>
+                </div>
+                <a href="profil.html" class="nav-profile-button" aria-label="Profil pelanggan">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"></circle>
+                        <path d="M5 20a7 7 0 0 1 14 0"></path>
+                    </svg>
+                </a>
+            </div>
+        </header>
+    </div>
+
+    <main class="checkout-container">
+
+        <div class="checkout-heading">
+            <div>
+                <span class="checkout-eyebrow">SPORTSTORE / ORDER</span>
+                <h1>CHECKOUT</h1>
+                <p>Lengkapi informasi pengiriman dan pembayaran pesanan kamu.</p>
+            </div>
+        </div>
+
+        <form id="checkoutForm">
+
+            <div class="checkout-layout">
+
+                <!-- BAGIAN KIRI -->
+                <section class="checkout-left">
+
+                    <!-- SHIPPING ADDRESS -->
+                    <div class="checkout-card">
+
+                        <div class="section-heading">
+                            <div class="section-icon">01</div>
+                            <div>
+                                <h2>Shipping Address</h2>
+                                <p>Pilih alamat tujuan pengiriman pesanan.</p>
+                            </div>
+                        </div>
+
+                        <div id="daftarAlamatCheckout">
+                            <p>Memuat alamat pengiriman...</p>
+                        </div>
+
+                        <a href="profil.html?tab=alamat" class="manage-address-link">
+                            <span>+</span> Manage Shipping Addresses
+                        </a>
+
+                    </div>
+
+                    <!-- PAYMENT METHOD -->
+                    <div class="checkout-card">
+
+                        <div class="section-heading">
+                            <div class="section-icon">02</div>
+                            <div>
+                                <h2>Payment Method</h2>
+                                <p>Pilih metode pembayaran yang tersedia.</p>
+                            </div>
+                        </div>
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+                                <input type="radio" name="metodePembayaran" value="Bank Transfer" required>
+
+                                <span class="payment-option-icon">B</span>
+
+                                <span class="payment-option-info">
+                                    <strong>Bank Transfer</strong>
+                                    <small id="statusMetodeTransfer">Transfer melalui rekening bank. Pilih rekening tujuan yang tersedia.</small>
+                                </span>
+
+                                <span class="payment-radio"></span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="metodePembayaran" value="E-Wallet">
+
+                                <span class="payment-option-icon">E</span>
+
+                                <span class="payment-option-info">
+                                    <strong>E-Wallet</strong>
+                                    <small id="statusMetodeEwallet">Pembayaran melalui DANA atau GoPay. Pilih akun tujuan yang tersedia.</small>
+                                </span>
+
+                                <span class="payment-radio"></span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input type="radio" name="metodePembayaran" value="QRIS">
+
+                                <span class="payment-option-icon">Q</span>
+
+                                <span class="payment-option-info">
+                                    <strong>QRIS</strong>
+                                    <small id="statusMetodeQris">Pembayaran melalui pemindaian kode QRIS toko.</small>
+                                </span>
+
+                                <span class="payment-radio"></span>
+                            </label>
+
+                        </div>
+
+                        <div
+                            id="informasiTujuanPembayaran"
+                            class="payment-destination-panel"
+                            aria-live="polite"
+                            hidden
+                        ></div>
+
+                        <div class="proof-upload">
+                            <p>
+                                Setelah pesanan dibuat, unggah bukti pembayaran pada halaman
+                                konfirmasi pesanan. Pembayaran baru dianggap berhasil setelah
+                                diverifikasi Admin Online.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- BAGIAN KANAN -->
+                <aside class="checkout-card order-card">
+
+                    <div class="section-heading">
+                        <div class="section-icon">03</div>
+                        <div>
+                            <h2>Order Summary</h2>
+                            <p>Detail pesanan kamu.</p>
+                        </div>
+                    </div>
+
+                    <div id="orderItems">
+                        <p>Memuat ringkasan pesanan...</p>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">Rp1.269.000</strong>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total Payment</span>
+                        <strong id="total">Rp1.269.000</strong>
+                    </div>
+
+                    <button type="submit" class="place-order-button">
+                        CONFIRM ORDER
+                        <span>→</span>
+                    </button>
+
+                    <div class="checkout-security">
+                        <span>✓</span>
+                        <p>
+                            Your order information is securely saved.
+                        </p>
+                    </div>
+
+                    <p class="checkout-note">
+                        Pembayaran belum dianggap lunas sampai bukti pembayaran diverifikasi
+                        oleh Admin Online.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer class="container">
+        <div class="footer">
+            <p>&copy; 2026 OLAHRAGA. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Realtime - Admin Online</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-retur-aduan.css">
+    <link rel="stylesheet" href="../../css/admin-stok.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>OLAHRAGA</h2>
+                <p>ADMIN ONLINE</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="pesanan.html">Pesanan Masuk</a>
+                <a href="verifikasi-pembayaran.html">Verifikasi Pembayaran</a>
+                <a href="retur-aduan.html">Retur & Aduan</a>
+                <a href="promo.html">Input Promo</a>
+                <a href="stok-realtime.html" class="active">Stok Realtime</a>
+            </nav>
+
+            <button class="logout-btn" id="logoutBtn">Keluar</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Stok Realtime</h1>
+
+                <div class="admin-info">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin Online</span>
+                </div>
+            </header>
+
+            <section class="content-section">
+
+                <div class="stok-toolbar">
+                    <div class="stok-search">
+                        <input type="search" id="cariProduk" placeholder="Cari produk...">
+                    </div>
+
+                    <div class="stok-info">
+                        <span class="indikator-realtime"></span>
+                        Stok minimal di bawah 5
+                    </div>
+                </div>
+
+                <div id="pesanStok" class="stok-message"></div>
+
+                <div class="table-wrapper">
+                    <table class="stok-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nama Produk</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stokTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-row">
+                                    Memuat data stok...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="stok-keterangan">
+                    Stok 5 atau kurang ditandai "Menipis".
+                    Stok 0 ditandai "Habis".
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../../js/auth-guard.js" data-role="admin online" defer></script>
+    <script src="../../js/admin-stok.js" defer></script>
+
+</body>
+
+</html>

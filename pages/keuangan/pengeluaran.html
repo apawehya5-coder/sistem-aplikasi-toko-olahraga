@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengeluaran - OLAHRAGA</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/keuangan.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="finance-layout">
+        <aside class="finance-sidebar">
+            <div class="finance-logo">OLAHRAGA</div>
+            <div class="finance-role">PIHAK KEUANGAN</div>
+            <nav class="finance-nav" aria-label="Navigasi keuangan">
+                <a href="transaksi.html">Transaksi</a>
+                <a href="laba-rugi.html">Rekap Keuangan</a>
+                <a href="pemasukan.html">Pemasukan</a>
+                <a class="active" href="pengeluaran.html" aria-current="page">Pengeluaran</a>
+                <a href="pengembalian-dana.html">Pengembalian dana</a>
+            </nav>
+            <a class="finance-logout" href="../../index.html">Keluar</a>
+        </aside>
+
+        <main class="finance-main">
+            <header class="finance-topbar">
+                <h1>Pengeluaran</h1>
+                <div class="finance-user">
+                    <span id="namaPengguna">Memuat...</span>
+                    <span>• Pihak Keuangan</span>
+                </div>
+            </header>
+
+            <section class="finance-content">
+                <div class="finance-summary-grid">
+                    <article class="finance-summary-card">
+                        <span>Total pengeluaran</span>
+                        <strong id="totalPengeluaran">Rp0</strong>
+                    </article>
+
+                    <article class="finance-summary-card">
+                        <span>Jumlah catatan</span>
+                        <strong id="jumlahCatatanPengeluaran">0</strong>
+                    </article>
+                </div>
+
+                <div class="finance-entry-grid">
+                    <section>
+                        <h2 class="finance-section-title">INPUT PENGELUARAN</h2>
+                        <form class="finance-form" id="formPengeluaran">
+
+                            <div class="finance-field">
+                                <label for="tanggalPengeluaran">Tanggal</label>
+                                <input id="tanggalPengeluaran" name="tanggal" type="date" required>
+                            </div>
+
+                            <div class="finance-field">
+                                <label for="kategoriPengeluaran">Kategori Pengeluaran</label>
+                                <select id="kategoriPengeluaran" name="kategori_pengeluaran" required>
+                                    <option value="">Pilih kategori</option>
+                                    <option value="pembayaran gaji karyawan">Pembayaran gaji karyawan</option>
+                                    <option value="pembelian stok barang">Pembelian stok barang</option>
+                                    <option value="biaya operasional">Biaya operasional</option>
+                                </select>
+                            </div>
+
+                            <div class="finance-field">
+                                <label for="keteranganPengeluaran">Keterangan</label>
+                                <input id="keteranganPengeluaran" name="keterangan" type="text"
+                                    placeholder="Keterangan pengeluaran" required>
+                            </div>
+
+                            <div class="finance-field">
+                                <label for="jumlahPengeluaran">Jumlah</label>
+                                <div class="finance-amount">
+                                    <span>Rp</span>
+                                    <input id="jumlahPengeluaran" name="jumlah" type="number" min="1" placeholder="0"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="finance-form-actions">
+                                <button class="finance-submit" type="submit">
+                                    SIMPAN PENGELUARAN
+                                </button>
+
+                                <button class="finance-cancel" type="button" id="tombolBatalEdit" hidden>
+                                    BATAL EDIT
+                                </button>
+                            </div>
+
+                        </form>
+                    </section>
+
+                    <section>
+                        <h2 class="finance-section-title">RIWAYAT PENGELUARAN</h2>
+                        <div class="finance-table-wrap">
+                            <table class="finance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Kategori</th>
+                                        <th>Keterangan</th>
+                                        <th>Jumlah</th>
+                                        <th>Petugas</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelPengeluaran">
+                                    <tr>
+                                        <td colspan="5">Memuat data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+            <footer class="finance-footer">FR-21 | Pihak Keuangan</footer>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="Keuangan"></script>
+    <script src="../../js/keuangan-user.js"></script>
+    <script src="../../js/pengeluaran.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Kasir - Toko Olahraga</title>
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-layout.css">
+    <link rel="stylesheet" href="../../css/dashboard-kasir.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">OLAHRAGA</div>
+            <div class="sidebar-role">KASIR</div>
+            <nav class="sidebar-menu">
+                <a class="menu-link active" href="dashboard.html">Dashboard</a>
+                <a class="menu-link" href="transaksi.html">Transaksi Baru</a>
+                <a class="menu-link" href="stok-realtime.html">Stok Realtime</a>
+                <a class="menu-link" href="promo-aktif.html">Promo Aktif</a>
+            </nav>
+            <a href="../../index.html" class="logout-btn">Keluar</a>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Dashboard Kasir</h1>
+                <div class="user-info"><span>Raka Pratama</span><span> • Kasir</span></div>
+            </header>
+            <section class="cashier-content">
+                <div class="cashier-summary">
+                    <article class="cashier-card">
+                        <p>Transaksi hari ini</p>
+                        <strong id="totalTransaksi">Memuat...</strong>
+                    </article>
+
+                    <article class="cashier-card">
+                        <p>Penjualan hari ini</p>
+                        <strong id="totalPenjualan">Memuat...</strong>
+                    </article>
+
+                    <article class="cashier-card">
+                        <p>Rata-rata transaksi</p>
+                        <strong id="rataRata">Memuat...</strong>
+                    </article>
+                </div>
+                <section class="cashier-panel">
+                    <div class="cashier-panel-heading">
+                        <h2>TRANSAKSI TERBARU</h2><a href="transaksi.html">Buka transaksi →</a>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Transaksi</th>
+                                    <th>Waktu</th>
+                                    <th>Kasir</th>
+                                    <th>Metode</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaksiTerbaru">
+                                <tr>
+                                    <td colspan="6">Memuat transaksi...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <script src="../../js/auth-guard.js" data-role="kasir" defer></script>
+    <script src="../../js/dashboard-kasir.js" defer></script>
+
+</body>
+
+</html>

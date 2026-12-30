@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pesanan - Olahraga</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #171717;
+            background: #f5f5f5;
+        }
+        .topbar {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .navbar {
+            background: white;
+            padding: 22px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #ddd;
+        }
+        .brand { font-size: 27px; font-weight: 800; }
+        .navbar a { color: #111; text-decoration: none; font-size: 14px; }
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+        h1 { font-size: 25px; margin: 0 0 8px; }
+        .muted { color: #777; font-size: 14px; }
+        .panel {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .order-code { font-weight: bold; font-size: 17px; }
+        .tracking {
+            display: flex;
+            align-items: flex-start;
+            margin: 35px 0 15px;
+            position: relative;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            height: 4px;
+            background: #d5d5d5;
+            width: 100%;
+            top: 15px;
+            left: 50%;
+            z-index: -1;
+        }
+        .step.done:not(:last-child)::after { background: #f47732; }
+        .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #d0d0d0;
+            margin: 0 auto 10px;
+            border: 3px solid white;
+        }
+        .step.done .circle { background: #f47732; }
+        .step span {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .step:not(.done) span { color: #888; }
+        .status-note {
+            text-align: center;
+            background: #fff5ed;
+            color: #b95016;
+            border-radius: 7px;
+            padding: 12px;
+            font-size: 14px;
+            margin-top: 25px;
+        }
+        .section-title { font-size: 17px; margin: 0 0 18px; }
+        .product {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .product img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            background: #f5f5f5;
+            border-radius: 7px;
+        }
+        .product-info { flex: 1; }
+        .product-info strong { display: block; margin-bottom: 7px; }
+        .product-info small { color: #777; }
+        .price { font-weight: bold; white-space: nowrap; }
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+        .detail-row span:first-child { color: #777; }
+        .detail-row strong { text-align: right; }
+        .back {
+            display: inline-block;
+            background: #171717;
+            color: white !important;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .error { color: #b42318; text-align: center; padding: 25px; }
+        @media (max-width: 650px) {
+            .panel { padding: 17px; }
+            .details { grid-template-columns: 1fr; }
+            .step span { font-size: 10px; }
+            .circle { width: 25px; height: 25px; }
+            .step:not(:last-child)::after { top: 11px; }
+            .product { align-items: flex-start; }
+            .product img { width: 60px; height: 60px; }
+            .price { font-size: 12px; }
+        }
+    </style>
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+<body>
+    <div class="topbar announcement-marquee-bar" role="note" aria-label="FREE SHIPPING FOR ORDERS OVER Rp500.000">
+        <div class="sportstore-marquee__viewport" aria-hidden="true">
+            <div class="sportstore-marquee__track">
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+                <div class="sportstore-marquee__group">
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                    <span class="sportstore-marquee__item">FREE SHIPPING FOR ORDERS OVER Rp500.000</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="navbar">
+        <div class="brand">OLAHRAGA</div>
+        <a href="riwayat-pesanan.html">PESANAN SAYA</a>
+    </header>
+
+    <main>
+        <div class="heading">
+            <div>
+                <h1>DETAIL PESANAN</h1>
+                <div class="muted">Pantau perkembangan pesanan kamu.</div>
+            </div>
+            <a class="back" href="riwayat-pesanan.html">Kembali</a>
+        </div>
+
+        <div id="detailContainer">
+            <div class="panel muted">Memuat detail pesanan...</div>
+        </div>
+    </main>
+
+    <script src="../../js/detail-pesanan.js"></script>
+
+</body>
+</html>

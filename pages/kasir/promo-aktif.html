@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo Aktif - Toko Olahraga</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-layout.css">
+    <link rel="stylesheet" href="../../css/dashboard-kasir.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">OLAHRAGA</div>
+            <div class="sidebar-role">KASIR</div>
+
+            <nav class="sidebar-menu">
+                <a class="menu-link" href="dashboard.html">Dashboard</a>
+                <a class="menu-link" href="transaksi.html">Transaksi Baru</a>
+                <a class="menu-link" href="stok-realtime.html">Stok Realtime</a>
+                <a class="menu-link active" href="promo-aktif.html">Promo Aktif</a>
+            </nav>
+
+            <a href="../../index.html" class="logout-btn">Keluar</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Promo Aktif</h1>
+                <div class="user-info">
+                    <span>Raka Pratama</span>
+                    <span> • Kasir</span>
+                </div>
+            </header>
+
+            <section class="cashier-content">
+                <section class="cashier-panel">
+                    <div class="cashier-panel-heading">
+                        <h2>DAFTAR PROMO AKTIF</h2>
+                        <button type="button" id="btnRefresh">Muat Ulang</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama Promo</th>
+                                    <th>Target Promo</th>
+                                    <th>Diskon</th>
+                                    <th>Berlaku Untuk</th>
+                                    <th>Tanggal Mulai</th>
+                                    <th>Tanggal Selesai</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelPromo">
+                                <tr>
+                                    <td colspan="6">Memuat promo...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="jumlahPromo" style="margin-top:15px;">
+                        Memuat jumlah promo...
+                    </p>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/auth-guard.js" data-role="kasir" defer></script>
+    <script src="../../js/promo-aktif-kasir.js" defer></script>
+
+</body>
+
+</html>

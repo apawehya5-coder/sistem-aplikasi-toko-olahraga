@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>    <script src="../../js/animations.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Realtime - Toko Olahraga</title>
+
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/admin-layout.css">
+    <link rel="stylesheet" href="../../css/dashboard-kasir.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">OLAHRAGA</div>
+            <div class="sidebar-role">KASIR</div>
+
+            <nav class="sidebar-menu">
+                <a class="menu-link" href="dashboard.html">Dashboard</a>
+                <a class="menu-link" href="transaksi.html">Transaksi Baru</a>
+                <a class="menu-link active" href="stok-realtime.html">Stok Realtime</a>
+                <a class="menu-link" href="promo-aktif.html">Promo Aktif</a>
+            </nav>
+
+            <a href="../../index.html" class="logout-btn">Keluar</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1>Stok Realtime</h1>
+                <div class="user-info">
+                    <span>Raka Pratama</span><span> • Kasir</span>
+                </div>
+            </header>
+
+            <section class="cashier-content">
+                <section class="cashier-panel">
+                    <div class="cashier-panel-heading">
+                        <h2>DAFTAR STOK PRODUK</h2>
+                        <button type="button" id="btnRefresh">Muat Ulang</button>
+                    </div>
+
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+                        <input type="search" id="cariProduk" placeholder="Cari nama produk..."
+                            style="flex:1; min-width:200px; padding:12px;">
+
+                        <select id="filterStok" style="padding:12px;">
+                            <option value="semua">Semua Stok</option>
+                            <option value="tersedia">Stok Tersedia</option>
+                            <option value="menipis">Stok Menipis (1-5)</option>
+                            <option value="habis">Stok Habis</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama Produk</th>
+                                    <th>Kategori</th>
+                                    <th>Harga</th>
+                                    <th>Stok</th>
+                                    <th>Status Stok</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelStok">
+                                <tr>
+                                    <td colspan="6">Memuat data stok...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p id="jumlahProduk" style="margin-top:15px;">
+                        Memuat jumlah produk...
+                    </p>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="../../js/auth-guard.js" data-role="kasir" defer></script>
+    <script src="../../js/stok-realtime-kasir.js" defer></script>
+
+</body>
+
+</html>
+```

@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+
+*.log
+*.tmp
+*.bak
+*copy.php
+
+tes koneksi.php
+
+uploads/payment-proofs/*
+uploads/products/*
+uploads/retur/*
+
+!uploads/payment-proofs/.gitkeep
+!uploads/payment-proofs/.htaccess
+!uploads/products/.gitkeep
+!uploads/retur/.gitkeep
